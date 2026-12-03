@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tallida. — Fast Notes &amp; Smart Repeats for iPhone</title>
+  <meta name="description" content="Tally it up, get to Ta-Da. Instant &lt;1ms offline notes, natural dates, and custom repeats for iPhone. 100% Free, Zero Ads, Zero Account, Zero Subscriptions, Data Not Collected.">
+  <meta property="og:title" content="Tallida. — Fast Notes &amp; Smart Repeats for iPhone">
+  <meta property="og:description" content="100% Free · Zero Ads · Zero Account · Zero Subscriptions · &lt;1ms Smart Repeats · Data Not Collected.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aeffarah.github.io/tallida/">
+  <link rel="canonical" href="https://aeffarah.github.io/tallida/">
+  <style>
+    :root {
+      --bg: #0d0f11;
+      --card: #15181c;
+      --card-elevated: #1a1e23;
+      --text: #f3f0ea;
+      --muted: #8c877e;
+      --accent: #d4b47c;
+      --accent-soft: rgba(212, 180, 124, 0.12);
+      --accent-border: rgba(212, 180, 124, 0.34);
+      --line: rgba(243, 240, 234, 0.09);
+      --emerald: #0d1c17;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+    header.topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--line);
+      flex-wrap: wrap;
+    }
+    .brand {
+      font: 700 24px/1.1 Georgia, serif;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+    .brand span { color: var(--accent); }
+    nav.topnav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .nav-pill {
+      color: var(--accent);
+      text-decoration: none;
+      border: 1px solid var(--accent-border);
+      border-radius: 999px;
+      padding: 5px 13px;
+      font-size: 14px;
+      line-height: 1.3;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+      padding: 48px 0 40px;
+    }
+    .usp-strip {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font: 700 clamp(34px, 5vw, 48px)/1.1 Georgia, serif;
+      letter-spacing: -0.02em;
+      margin: 0 0 16px;
+      color: var(--text);
+    }
+    h1 em {
+      font-style: normal;
+      color: var(--accent);
+    }
+    .lead {
+      font-size: 18px;
+      line-height: 1.55;
+      color: var(--text);
+      opacity: 0.9;
+      margin: 0 0 28px;
+      max-width: 540px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    .store-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      background: var(--text);
+      color: var(--bg);
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 14px;
+      font-weight: 600;
+      min-height: 52px;
+      border: 1px solid transparent;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+    .store-badge svg {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+    .store-badge-copy {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+    .store-badge-copy small {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      opacity: 0.72;
+    }
+    .store-badge-copy strong {
+      font-size: 16px;
+      letter-spacing: -0.01em;
+    }
+    .cta-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--card);
+      color: var(--accent);
+      text-decoration: none;
+      padding: 12px 18px;
+      border-radius: 14px;
+      min-height: 52px;
+      font-size: 16px;
+      font-weight: 600;
+      border: 1px solid var(--accent-border);
+      transition: background 0.15s ease;
+    }
+    .subnote {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0;
+    }
+    /* Phone preview card */
+    .phone-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      padding: 24px 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .phone-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 4px;
+    }
+    .phone-wordmark {
+      font: 700 15px/1.2 Georgia, serif;
+      color: var(--accent);
+    }
+    .phone-pill-group {
+      display: flex;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .phone-pill-group span.active {
+      color: var(--bg);
+      background: var(--accent);
+      padding: 1px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .phone-day {
+      font: 700 28px/1.15 Georgia, serif;
+      margin: 6px 0 16px;
+    }
+    .phone-day span { color: var(--accent); }
+    .mock-input {
+      background: rgba(243, 240, 234, 0.04);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 13px;
+      font-size: 15px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .task-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .task-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 4px;
+      border-bottom: 1px solid var(--line);
+    }
+    .task-row:last-child { border-bottom: 0; }
+    .check-ring {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1.75px solid var(--accent);
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .task-row.done .check-ring {
+      background: var(--accent);
+      color: var(--bg);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .task-body {
+      flex: 1;
+      min-width: 0;
+    }
+    .task-title {
+      font-size: 15px;
+      line-height: 1.35;
+      color: var(--text);
+    }
+    .task-row.done .task-title {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+    .task-meta {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 3px;
+    }
+    .badge {
+      font-size: 12px;
+      line-height: 1.3;
+      padding: 1px 7px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .badge.subtle {
+      background: rgba(243, 240, 234, 0.06);
+      color: var(--muted);
+    }
+    /* Trust bar */
+    .trust-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 12px 0 44px;
+    }
+    .trust-item {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px 20px;
+    }
+    .trust-item strong {
+      display: block;
+      font: 700 20px/1.2 Georgia, serif;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .trust-item span {
+      font-size: 14px;
+      color: var(--muted);
+    }
+    /* Feature Grid */
+    .section-heading {
+      font: 700 26px/1.2 Georgia, serif;
+      margin: 0 0 8px;
+    }
+    .section-sub {
+      color: var(--muted);
+      margin: 0 0 24px;
+      font-size: 16px;
+    }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 48px;
+    }
+    .feature-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 24px;
+    }
+    .feature-card h2 {
+      font-size: 17px;
+      color: var(--accent);
+      margin: 0 0 8px;
+      line-height: 1.3;
+    }
+    .feature-card p {
+      margin: 0;
+      color: var(--text);
+      opacity: 0.9;
+      font-size: 16px;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 14px;
+      background: rgba(243, 240, 234, 0.06);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    /* Bottom Banner */
+    .closing-card {
+      background: var(--card);
+      border: 1px solid var(--accent-border);
+      border-radius: 20px;
+      padding: 32px 28px;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .closing-card h2 {
+      font: 700 28px/1.2 Georgia, serif;
+      margin: 0 0 10px;
+    }
+    .closing-card p {
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0 auto 22px;
+      font-size: 16px;
+    }
+    .closing-card .cta-row {
+      justify-content: center;
+      margin-bottom: 0;
+    }
+    footer {
+      border-top: 1px solid var(--line);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    @media (hover: hover) {
+      .nav-pill:hover { background: var(--accent-soft); }
+      .store-badge:hover { opacity: 0.92; transform: translateY(-1px); }
+      .cta-secondary:hover { background: var(--card-elevated); }
+      footer a:hover { text-decoration: underline; }
+    }
+    @media (max-width: 780px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 32px 0 28px;
+      }
+      .trust-bar { grid-template-columns: 1fr; }
+      .features { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="Tallida Home">Tallida<span>.</span></a>
+      <nav class="topnav" aria-label="Primary">
+        <a class="nav-pill" href="#features">Features</a>
+        <a class="nav-pill" href="privacy.html">Privacy Policy</a>
+        <a class="nav-pill" href="privacy.html#support">Support &amp; FAQ</a>
+        <a class="nav-pill" href="https://github.com/aeffarah/tallida/issues">Waitlist &amp; Feedback</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-heading">
+        <div>
+          <div class="usp-strip">100% Free · Zero Ads · Zero Account · Zero Subscriptions · &lt;1ms Smart Repeats · Data Not Collected</div>
+          <h1 id="hero-heading">Tally it up.<br><em>Get to Ta-Da.</em></h1>
+          <p class="lead">Most to-do apps bury a five-second thought under folders, priority matrices, login walls, and a monthly subscription. <strong>Tallida.</strong> opens instantly on your iPhone, schedules natural dates and custom repeats offline in under 1 millisecond, and gets out of your way.</p>
+          <div class="cta-row" id="app-store">
+            <a class="store-badge" href="https://github.com/aeffarah/tallida/issues" aria-label="App Store Launch Badge Placeholder — Join Launch Notification List on GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.15 1.85-1.01 2.95 1.07.08 2.16-.52 2.83-1.33z"/>
+              </svg>
+              <span class="store-badge-copy">
+                <small>App Store Launch · iOS 16+</small>
+                <strong>Coming Soon — Free Forever</strong>
+              </span>
+            </a>
+            <a class="cta-secondary" href="https://github.com/aeffarah/tallida/issues">Join Waitlist &amp; Share Feedback →</a>
+          </div>
+          <p class="subnote">Bundle ID <code>com.andreweffarah.tallida</code> · Works 100% offline · Portable JSON backups via iOS Share Sheet.</p>
+        </div>
+
+        <aside class="phone-card" aria-label="Tallida daily view preview">
+          <div class="phone-head">
+            <span class="phone-wordmark">Tallida.</span>
+            <div class="phone-pill-group">
+              <span class="active">Today</span>
+              <span>All</span>
+              <span>Later</span>
+            </div>
+          </div>
+          <div class="phone-day">Wednesday<span>.</span></div>
+          <div class="mock-input">Add a note, checklist, or "every 3 months"…</div>
+          <ul class="task-list">
+            <li class="task-row">
+              <span class="check-ring" aria-hidden="true"></span>
+              <div class="task-body">
+                <div class="task-title">Change HVAC air filter</div>
+                <div class="task-meta">
+                  <span class="badge">Today</span>
+                  <span class="badge subtle">↻ Every 3 months</span>
+                </div>
+              </div>
+            </li>
+            <li class="task-row">
+              <span class="check-ring" aria-hidden="true"></span>
+              <div class="task-body">
+                <div class="task-title">Reply to pediatric dentist text</div>
+                <div class="task-meta">
+                  <span class="badge">Quick win · 5m</span>
+                </div>
+              </div>
+            </li>
+            <li class="task-row">
+              <span class="check-ring" aria-hidden="true"></span>
+              <div class="task-body">
+                <div class="task-title">Water monstera &amp; fiddle-leaf fig</div>
+                <div class="task-meta">
+                  <span class="badge">Today</span>
+                  <span class="badge subtle">↻ Weekly</span>
+                </div>
+              </div>
+            </li>
+            <li class="task-row done">
+              <span class="check-ring" aria-hidden="true">✓</span>
+              <div class="task-body">
+                <div class="task-title">Morning vitamins &amp; espresso</div>
+                <div class="task-meta">
+                  <span class="badge subtle">↻ Daily · Regenerated</span>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </aside>
+      </section>
+
+      <section class="trust-bar" aria-label="Tallida guarantees">
+        <div class="trust-item">
+          <strong>&lt;1ms Offline Engine</strong>
+          <span>Natural dates, custom repeats, and checklist splitting execute locally with zero network round-trips.</span>
+        </div>
+        <div class="trust-item">
+          <strong>$0.00 Forever</strong>
+          <span>No trial countdowns, no locked repeat rules, no ads, and zero recurring subscriptions.</span>
+        </div>
+        <div class="trust-item">
+          <strong>Data Not Collected</strong>
+          <span>Zero accounts, zero analytics SDKs, and zero servers. Your notes never leave your iPhone.</span>
+        </div>
+      </section>
+
+      <section id="features" aria-labelledby="features-heading">
+        <h2 class="section-heading" id="features-heading">Fast as a note. Smart enough for real life.</h2>
+        <p class="section-sub">Designed thumb-first with <code>52×54px</code> check targets, crisp native haptics, and both <strong>Midnight Dark</strong> and <strong>Warm Paper</strong> editorial themes.</p>
+
+        <div class="features">
+          <article class="feature-card">
+            <h2>1. Instant &lt;1ms Natural Dates &amp; Repeats</h2>
+            <p>Type <em>"Pay water bill every month"</em>, <em>"Take vitamins weekdays"</em>, or <em>"Replace toothbrush every 3 months"</em>. Tallida extracts the schedule offline in under a millisecond and regenerates the next occurrence automatically when checked off.</p>
+          </article>
+
+          <article class="feature-card">
+            <h2>2. Calm Horizon (<code>Later</code>)</h2>
+            <p>Add <em>"Mom's birthday Oct 14"</em> or <em>"Renew passport hide until Nov 1"</em> and it rests quietly in <strong>Later</strong>—surfacing automatically a week before you actually need to act on it.</p>
+          </article>
+
+          <article class="feature-card">
+            <h2>3. 1-Tap Apple Notes Checklist Paste</h2>
+            <p>Copy a messy multi-line list from Apple Notes, Safari, or Messages and tap <strong>Paste list</strong>. Bullets, markdown checkboxes, and natural due dates split cleanly into individual tasks in one tap.</p>
+          </article>
+
+          <article class="feature-card">
+            <h2>4. Quick Wins &amp; Clean Up</h2>
+            <p>Open <code>••• → Quick Wins &amp; Clean Up</code> whenever you have five spare minutes to knock out quick errands, sweep old undated notes, or merge accidental duplicates—with zero main-screen badges.</p>
+          </article>
+
+          <article class="feature-card">
+            <h2>5. Reversible Gestures &amp; Native Haptics</h2>
+            <p>Swipe right to complete with crisp iOS haptics and an instant Undo toast, swipe left to push to tomorrow, or long-press the Home Screen icon to jump straight into <strong>New Note</strong> or <strong>Today's List</strong>.</p>
+          </article>
+
+          <article class="feature-card">
+            <h2>6. 100% On-Device &amp; Portable Backups</h2>
+            <p>Optional 9:00 AM due-date summaries run locally via Apple's <code>UNUserNotificationCenter</code>. Export or restore a human-readable <code>tallida-backup-YYYY-MM-DD.json</code> anytime via the iOS Share Sheet.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="closing-card" aria-labelledby="cta-heading">
+        <h2 id="cta-heading">Help shape Tallida v1.0 &amp; v1.1</h2>
+        <p>Follow the iOS App Store release, request features (Widgets, Share Sheet, Shortcuts), or report bugs directly on the public issue tracker.</p>
+        <div class="cta-row">
+          <a class="cta-secondary" href="https://github.com/aeffarah/tallida/issues">Open GitHub Waitlist &amp; Issue Tracker →</a>
+          <a class="nav-pill" href="privacy.html#support">Read Support &amp; FAQ</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span><strong>Tallida.</strong> · Built for a clear head on iPhone (<code>com.andreweffarah.tallida</code>).</span>
+      <div class="footer-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="privacy.html#support">Support &amp; FAQ</a>
+        <a href="https://github.com/aeffarah/tallida/issues">GitHub Issues</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

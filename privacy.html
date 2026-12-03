@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tallida — Privacy Policy &amp; Support</title>
+  <link rel="canonical" href="https://aeffarah.github.io/tallida/privacy.html">
+  <style>
+    :root { --bg: #0d0f11; --card: #15181c; --text: #f3f0ea; --muted: #8c877e; --accent: #d4b47c; --line: rgba(243,240,234,.09); }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif; padding: 48px 20px; }
+    main { max-width: 640px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 32px 28px; }
+    .wordmark { font: 700 18px/1.2 Georgia, serif; color: var(--accent); letter-spacing: -0.01em; margin: 0 0 8px; }
+    h1 { font: 600 30px/1.15 Georgia, serif; margin: 0 0 8px; }
+    .meta { color: var(--muted); font-size: 14px; margin-bottom: 24px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .nav-pill { color: var(--accent); text-decoration: none; border: 1px solid rgba(212,180,124,.32); border-radius: 999px; padding: 2px 10px; font-size: 13px; }
+    @media (hover: hover) {
+      .nav-pill:hover { background: rgba(212,180,124,.1); }
+    }
+    h2 { font-size: 17px; color: var(--accent); margin: 24px 0 8px; }
+    h3 { font-size: 15px; color: var(--text); margin: 18px 0 6px; }
+    p, li { color: var(--text); opacity: .92; margin: 0 0 12px; }
+    ul { padding-left: 20px; margin: 0 0 12px; }
+    hr.divider { border: 0; border-top: 1px solid var(--line); margin: 36px 0 28px; }
+    section#support { scroll-margin-top: 24px; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; background: rgba(243,240,234,.06); padding: 1px 5px; border-radius: 4px; }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="wordmark">Tallida.</div>
+    <h1>Tallida. Privacy Policy</h1>
+    <div class="meta">
+      <span>Effective Date: December 2, 2026</span>
+      <span>Bundle ID: <code>com.andreweffarah.tallida</code></span>
+      <a class="nav-pill" href="index.html">← Tallida Home</a>
+      <a class="nav-pill" href="#support">Jump to Support &amp; FAQ ↓</a>
+    </div>
+
+    <h2>1. Data Not Collected</h2>
+    <p>Tallida for iOS (<code>com.andreweffarah.tallida</code>) is designed to work <strong>100% on your device</strong> (App Store Privacy Label: <strong>"Data Not Collected"</strong>). We do not require an account, login, email address, or subscription, and we do not collect, transmit, sell, or store your notes, tasks, or personal information on external servers.</p>
+
+    <h2>2. On-Device Storage &amp; Backups</h2>
+    <p>All notes, checklists, dates, custom repeat schedules, and theme preferences are stored locally inside Tallida's sandboxed storage on your iPhone. If you have iOS iCloud Device Backups enabled in your Apple settings, your local app data may be included in your encrypted Apple backup governed by Apple's Privacy Policy. You may also export (<code>tallida-backup-YYYY-MM-DD.json</code>), restore, or delete your notes at any time directly inside the app.</p>
+
+    <h2>3. Local Notifications</h2>
+    <p>If you choose to enable 9:00 AM due-date reminders in the menu, notifications are scheduled locally on your device using Apple's native <code>UNUserNotificationCenter</code>. Zero push notification tokens or task titles are sent to any server.</p>
+
+    <h2>4. No Analytics SDKs or Advertising</h2>
+    <p>Tallida contains zero third-party advertising SDKs, zero cross-app tracking (<code>NSPrivacyTracking = false</code>), and zero third-party analytics trackers. File timestamp APIs inside the app container (<code>C617.1</code>) are used strictly for local backup and document persistence.</p>
+
+    <hr class="divider">
+
+    <section id="support" aria-labelledby="support-heading">
+      <div class="wordmark">Tallida.</div>
+      <h1 id="support-heading">Tallida. Support &amp; FAQ</h1>
+      <div class="meta"><span>iOS App Support &amp; Troubleshooting</span></div>
+
+      <h3>Where are my notes and tasks stored?</h3>
+      <p>Every task, sub-note, recurring schedule, and preference stays locally on your iPhone. Tallida works completely offline with zero account setup or cloud sync required.</p>
+
+      <h3>How do I back up or transfer my list (JSON Backup / Restore)?</h3>
+      <ul>
+        <li><strong>Export Backup:</strong> Tap <code>•••</code> in the top-right corner and choose <strong>Export backup</strong> to save or share a portable <code>tallida-backup-YYYY-MM-DD.json</code> file via the native iOS Share Sheet (Save to Files, AirDrop, or iCloud Drive).</li>
+        <li><strong>Restore Backup:</strong> Tap <code>•••</code> and choose <strong>Import backup</strong> (or select your saved <code>tallida-backup-YYYY-MM-DD.json</code> snapshot) to restore your tasks and repeat schedules cleanly on a new or reset device.</li>
+      </ul>
+
+      <h3>How do Quick Wins &amp; Clean Up and Later work?</h3>
+      <p>Dates and birthdays more than 7 days out (or snoozed items) rest quietly in <strong>Later</strong> until a week before you need them. Tap <code>•••</code> and choose <strong>Quick Wins &amp; Clean Up</strong> anytime to review 5-minute quick wins, old undated notes, and duplicate items without cluttering your daily list.</p>
+
+      <h3>How do 9:00 AM due-date notifications work?</h3>
+      <p>Tap <code>•••</code> and toggle <strong>Notifications</strong> to receive a calm local summary at 9:00 AM on days you have tasks due (you can tap <strong>Send test</strong> anytime to verify). If notifications do not appear, open <strong>iOS Settings → Notifications → Tallida</strong> and confirm <strong>Allow Notifications</strong> is enabled.</p>
+
+      <h3>Contact &amp; Bug Reports</h3>
+      <p>Need help, have a feature request, or want to report an issue? Open a support ticket on GitHub Issues at <a href="https://github.com/aeffarah/tallida/issues">github.com/aeffarah/tallida/issues</a> or reach out directly via <a href="https://github.com/aeffarah">github.com/aeffarah</a>.</p>
+    </section>
+  </main>
+</body>
+</html>
