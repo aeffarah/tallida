@@ -43,13 +43,13 @@
     <p>Tallida for iOS (<code>com.andreweffarah.tallida</code>) is designed to work <strong>100% on your device</strong> (App Store Privacy Label: <strong>"Data Not Collected"</strong>). We do not require an account, login, bank connection, email address, or subscription, and we do not collect, transmit, sell, or store your notes, tasks, budget items, expense entries, or personal information on external servers.</p>
 
     <h2>2. On-Device Storage &amp; Backups</h2>
-    <p>All notes, checklists, dates, custom repeat schedules, optional Safe-to-Spend budget items, buckets, expense entries, and theme preferences are stored locally inside Tallida's sandboxed storage on your iPhone. Tallida never connects to banks, financial institutions, or third-party aggregators (zero Plaid or credential linking). If you have iOS iCloud Device Backups enabled in your Apple settings, your local app data may be included in your encrypted Apple backup governed by Apple's Privacy Policy. You may also export (<code>tallida-backup-YYYY-MM-DD.json</code>), restore, or delete your notes and budget data at any time directly inside the app.</p>
+    <p>All notes, checklists, dates, custom repeat schedules, optional Safe-to-Spend budget items, buckets, expense entries, and workspace preferences are stored locally inside Tallida's sandboxed storage on your iPhone. Tallida never connects to banks, financial institutions, or third-party aggregators (zero Plaid or credential linking). If you have iOS iCloud Device Backups enabled in your Apple settings, your local app data may be included in your encrypted Apple device backup governed by Apple's Privacy Policy. You may also copy your active list as plain text (<code>••• → Copy list</code>) or delete any note, completed history, or budget entry at any time directly inside the app.</p>
 
     <h2>3. Local Notifications</h2>
-    <p>If you choose to enable 9:00 AM due-date reminders in the menu, notifications are scheduled locally on your device using Apple's native <code>UNUserNotificationCenter</code>. Zero push notification tokens or task titles are sent to any server.</p>
+    <p>If you choose to enable due-date reminders in the menu (<code>9:00 AM</code> default, customizable anytime), notifications are scheduled locally on your device using Apple's native <code>UNUserNotificationCenter</code>. Zero push notification tokens or task titles are sent to any server.</p>
 
     <h2>4. No Analytics SDKs or Advertising</h2>
-    <p>Tallida contains zero third-party advertising SDKs, zero cross-app tracking (<code>NSPrivacyTracking = false</code>), and zero third-party analytics trackers. File timestamp APIs inside the app container (<code>C617.1</code>) are used strictly for local backup and document persistence.</p>
+    <p>Tallida contains zero third-party advertising SDKs, zero cross-app tracking (<code>NSPrivacyTracking = false</code>), and zero third-party analytics trackers. File timestamp APIs inside the app container (<code>C617.1</code>) are used strictly for local on-device document persistence.</p>
 
     <hr class="divider">
 
@@ -61,20 +61,20 @@
       <h3>Where are my notes and tasks stored?</h3>
       <p>Every task, sub-note, recurring schedule, and preference stays locally on your iPhone. Tallida works completely offline with zero account setup or cloud sync required.</p>
 
-      <h3>How do I back up or transfer my list (JSON Backup / Restore)?</h3>
+      <h3>How do I back up or copy my list?</h3>
       <ul>
-        <li><strong>Export Backup:</strong> Tap <code>•••</code> in the top-right corner and choose <strong>Export backup</strong> to save or share a portable <code>tallida-backup-YYYY-MM-DD.json</code> file via the native iOS Share Sheet (Save to Files, AirDrop, or iCloud Drive).</li>
-        <li><strong>Restore Backup:</strong> Tap <code>•••</code> and choose <strong>Import backup</strong> (or select your saved <code>tallida-backup-YYYY-MM-DD.json</code> snapshot) to restore your tasks and repeat schedules cleanly on a new or reset device.</li>
+        <li><strong>Automatic iOS Device Backup:</strong> Because Tallida stores your notes and budget inside your iPhone's local app container, standard encrypted iOS / iCloud Device Backups automatically preserve your data when upgrading to a new iPhone.</li>
+        <li><strong>Copy Plain-Text List:</strong> Tap <code>•••</code> in the top-right corner and choose <strong>Copy list</strong> anytime to copy your active items cleanly to the clipboard, or paste multi-line checklists from Apple Notes or Messages directly into the bottom note bar.</li>
       </ul>
 
       <h3>How do Quick Wins &amp; Clean Up and Later work?</h3>
-      <p>Dates and birthdays more than 7 days out (or snoozed items) rest quietly in <strong>Later</strong> until a week before you need them. Tap <code>•••</code> and choose <strong>Quick Wins &amp; Clean Up</strong> anytime to review 5-minute quick wins, old undated notes, and duplicate items without cluttering your daily list.</p>
+      <p>Dates and birthdays more than 7 days out (or snoozed items) rest quietly in <strong>Later</strong> until a week before you need them. Tap <code>•••</code> and choose <strong>Quick Wins &amp; Clean Up</strong> anytime to review 5-minute quick wins, sweep old undated notes to Later, or drop duplicate items without cluttering your daily list.</p>
 
-      <h3>How does the Budget (Safe-to-Spend &amp; Buckets) tab work?</h3>
-      <p>Switch to <strong>Budget</strong> at the top of Tallida to track your monthly <strong>Safe-to-Spend</strong> (Income minus Fixed Bills and Savings goals, divided into a calm daily pace) alongside optional spending buckets like Groceries or Dining. Type quick natural entries like <code>$14 lunch #dining</code> or paste multi-line/CSV notes in under 1 millisecond—100% offline with zero bank logins required. All budget items and entries are automatically included in your portable <code>tallida-backup-YYYY-MM-DD.json</code> export and restore.</p>
+      <h3>How do the Budget tab, Default View, and Notes ↔ Budget link work?</h3>
+      <p>Switch to <strong>Budget</strong> at the top of Tallida to see your monthly <strong>Left to spend</strong> (Income minus Fixed bills and Saving goals, divided into a calm daily pace) alongside optional spending buckets like Groceries or Dining. Tap <strong>Income</strong>, <strong>Fixed</strong>, <strong>Saving</strong>, or <strong>+ Bucket</strong> to adjust your monthly plan inline, or type quick natural entries like <code>$14 lunch #dining</code> offline in under 1 millisecond—with zero bank logins required. In <code>•••</code>, you can set your <strong>Default view</strong> (<code>Notes</code> or <code>Budget</code>) and choose whether <strong>Notes &amp; Budget</strong> stay <code>Separate</code> or <code>Linked</code> (when linked, completing shopping errands can optionally log what you spent).</p>
 
-      <h3>How do 9:00 AM due-date notifications work?</h3>
-      <p>Tap <code>•••</code> and toggle <strong>Notifications</strong> to receive a calm local summary at 9:00 AM on days you have tasks due (you can tap <strong>Send test</strong> anytime to verify). If notifications do not appear, open <strong>iOS Settings → Notifications → Tallida</strong> and confirm <strong>Allow Notifications</strong> is enabled.</p>
+      <h3>How do due-date notifications work?</h3>
+      <p>Tap <code>•••</code> and toggle <strong>Enable notifications</strong> to receive a calm local reminder on days you have tasks due (default <code>9:00 AM</code>, customizable via <strong>Default reminder time</strong>, or per-task in the detail sheet; tap <strong>Send test</strong> anytime to verify). If notifications do not appear, open <strong>iOS Settings → Notifications → Tallida</strong> and confirm <strong>Allow Notifications</strong> is enabled.</p>
 
       <h3>Contact &amp; Bug Reports</h3>
       <p>Need help, have a feature request, or want to report an issue? Open a support ticket on GitHub Issues at <a href="https://github.com/aeffarah/tallida/issues">github.com/aeffarah/tallida/issues</a> or reach out directly via <a href="https://github.com/aeffarah">github.com/aeffarah</a>.</p>
